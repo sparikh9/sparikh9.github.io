@@ -61,7 +61,13 @@ const teaching = (await getCollection('teaching')).map(
     title: t.data.title,
     section: 'Teaching',
     href: `${base}/teaching/`,
-    keywords: t.data.term ?? '',
+    keywords: [
+      t.data.code,
+      t.data.institution,
+      ...t.data.offerings.map((o) => `${o.term} ${o.year}`),
+    ]
+      .filter(Boolean)
+      .join(' '),
   }),
 );
 

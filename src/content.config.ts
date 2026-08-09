@@ -186,7 +186,7 @@ const teaching = defineCollection({
            * the page prefixes with `site.base`) or a full external URL.
            */
           url: z.string().optional(),
-        })
+        }),
       )
       .min(1),
     /** Sort order tiebreaker within an institution when recency is equal. */

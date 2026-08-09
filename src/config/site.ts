@@ -35,7 +35,8 @@ export const site = {
   title: 'Sarthak Parikh',
 
   /** Site description. Used in meta tags. */
-  description: 'Sarthak Parikh — Assistant Professor of Physics at IIT Delhi. Theoretical and mathematical physics: holography, quantum information, p-adic field theories.',
+  description:
+    'Sarthak Parikh — Assistant Professor of Physics at IIT Delhi. Theoretical and mathematical physics: holography, quantum information, p-adic field theories.',
 
   /** Language code for the site. */
   lang: 'en',
@@ -131,8 +132,7 @@ export const site = {
      * Text shown in footer. HTML is supported.
      * Leave empty string to hide.
      */
-    /* text: `Powered by <a href="https://github.com/dadangnh/as-folio" target="_blank" rel="noopener noreferrer">as-folio</a>.
-      Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.`, */
+    text: '',
     /** Show "Last updated" timestamp in footer. */
     lastUpdated: false,
     /** Path to impressum/legal page (EU GDPR). Leave undefined to hide. */

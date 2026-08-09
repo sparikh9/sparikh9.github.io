@@ -65,11 +65,11 @@ Each person is one file in **`src/content/people/`**, e.g. `first-last.md`.
 ```markdown
 ---
 name: Jane Doe
-role: PhD student          # or "MSc student", "BTech student"
+role: PhD student # or "MSc student", "BTech student"
 group: current
-level: phd                 # phd → "PhD students"; anything else → "Project students"
-importance: 6              # sort order within the group (lower = higher up)
-years: "2026–"             # start year, shown after the name
+level: phd # phd → "PhD students"; anything else → "Project students"
+importance: 6 # sort order within the group (lower = higher up)
+years: '2026–' # start year, shown after the name
 ---
 ```
 
@@ -80,13 +80,14 @@ years: "2026–"             # start year, shown after the name
 name: Jane Doe
 role: MSc
 group: alumni
-level: masters             # phd / masters / bachelors
-years: "2024–26"           # time in the group; shown after the name AND used to
-                           #   sort the Former-members list (newest end-year first)
-description: MSc, IIT Delhi          # degree/place only — no year here
-website: https://janedoe.com         # optional — name becomes a link
-next: "PhD, Some University"          # optional — shows after "Next:"
-nextYear: "NSF Fellowship, 2026–"    # optional — year/fellowship, shown in ( )
+level: masters # phd / masters / bachelors
+years:
+  '2024–26' # time in the group; shown after the name AND used to
+  #   sort the Former-members list (newest end-year first)
+description: MSc, IIT Delhi # degree/place only — no year here
+website: https://janedoe.com # optional — name becomes a link
+next: 'PhD, Some University' # optional — shows after "Next:"
+nextYear: 'NSF Fellowship, 2026–' # optional — year/fellowship, shown in ( )
 ---
 ```
 
@@ -116,8 +117,8 @@ One file per project in **`src/content/projects/`**:
 ---
 title: My Research Theme
 description: One-line summary shown on the card.
-category: holography       # controls which filter button it appears under
-importance: 3              # sort order (lower = first)
+category: holography # controls which filter button it appears under
+importance: 3 # sort order (lower = first)
 ---
 
 Optional longer text (currently not shown, since project detail links are off).
@@ -138,20 +139,23 @@ in the list; the markdown **body** becomes the course's detail page.
 ---
 title: My New Course
 code: PYL999
-term: Spring 2026          # the year here is what sorts the list
+term: Spring 2026 # the year here is what sorts the list
 institution: IIT Delhi
-importance: 1              # order within the same year
-category: past            # or "current"
+importance: 1 # order within the same year
+category: past # or "current"
 description: One-line summary shown in the list.
 ---
 
 ## Overview
+
 Full course description...
 
 ## Prerequisites
+
 - ...
 
 ## Grading
+
 - ...
 ```
 
@@ -167,12 +171,12 @@ Edit **`src/data/cv.yml`**. It has sections: `education`, `experience`, `awards`
 existing entries as templates — e.g. add an award:
 
 ```yaml
-    awards:
-      - name: Some Award
-        date: '2026'
-        issuer: Some Organisation
-        highlights:
-          - What it was for.
+awards:
+  - name: Some Award
+    date: '2026'
+    issuer: Some Organisation
+    highlights:
+      - What it was for.
 ```
 
 Empty sections are hidden automatically.
@@ -218,14 +222,14 @@ automatically. That hosting step isn't set up yet — ask me when you're ready.
 
 ### Quick reference
 
-| To change…            | Edit…                                   |
-| --------------------- | --------------------------------------- |
-| Publications          | `src/data/papers.bib`                   |
-| News                  | `src/content/announcements/*.md`        |
-| People / students     | `src/content/people/*.md`               |
-| Projects              | `src/content/projects/*.md`             |
-| Courses               | `src/content/teaching/*.md`             |
-| CV                    | `src/data/cv.yml`                        |
-| About page            | `src/data/about.mdx`                     |
-| Menu, name, socials   | `src/config/site.ts`                    |
-| Profile photo         | `public/assets/img/prof_pic.jpg`        |
+| To change…          | Edit…                            |
+| ------------------- | -------------------------------- |
+| Publications        | `src/data/papers.bib`            |
+| News                | `src/content/announcements/*.md` |
+| People / students   | `src/content/people/*.md`        |
+| Projects            | `src/content/projects/*.md`      |
+| Courses             | `src/content/teaching/*.md`      |
+| CV                  | `src/data/cv.yml`                |
+| About page          | `src/data/about.mdx`             |
+| Menu, name, socials | `src/config/site.ts`             |
+| Profile photo       | `public/assets/img/prof_pic.jpg` |

@@ -47,7 +47,7 @@ for (const courses of byInstitution.values()) {
   });
 }
 const institutions = [...byInstitution.entries()].sort(
-  ([, a], [, b]) => Math.max(...b.map(courseRank)) - Math.max(...a.map(courseRank))
+  ([, a], [, b]) => Math.max(...b.map(courseRank)) - Math.max(...a.map(courseRank)),
 );
 
 const calendarId = site.teaching.calendarId;
@@ -123,9 +123,7 @@ const timezone = site.teaching.timezone;
                               {o.ongoing && <span class="offering-ongoing"> · ongoing</span>}
                             </>
                           );
-                          const href = o.url?.startsWith('/')
-                            ? `${site.base}${o.url}`
-                            : o.url;
+                          const href = o.url?.startsWith('/') ? `${site.base}${o.url}` : o.url;
                           return (
                             <li class="offering">
                               {href ? (
