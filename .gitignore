@@ -30,6 +30,9 @@ test-results/
 playwright-report/
 coverage/
 
+# Staged for deletion (local review before removing; see delete/MANIFEST.txt)
+delete/
+
 # Logs
 *.log
 npm-debug.log*
