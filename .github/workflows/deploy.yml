@@ -29,15 +29,9 @@ jobs:
         run: yarn install --immutable
 
       - name: Build site
+        # Site origin and base path are hardcoded in astro.config.mjs
+        # (https://sparikh9.github.io, root). No env vars needed.
         run: yarn build
-        env:
-          # Deployment config is env-first.
-          # Forks should set these as repository variables in Settings → Secrets and variables → Actions.
-          # ASTRO_SITE: site origin, e.g. https://username.github.io
-          # ASTRO_BASE: project-page base path, e.g. /repo-name (leave empty for user/org pages)
-          # The fallbacks below are only for this template repository's own deployment.
-          ASTRO_SITE: ${{ vars.ASTRO_SITE }}
-          ASTRO_BASE: ${{ vars.ASTRO_BASE }}
 
       - name: Commit updated citations.yml
         run: |
