@@ -91,6 +91,37 @@ paths exist on the new site (drop them in `public/`), since the 301 forwards
 - `release-please` was removed (it was template release-automation, irrelevant
   to a personal site).
 
+## Troubleshooting
+
+Issues we actually hit, and their real causes:
+
+- **Site loads as unstyled plain text** (assets 404 from `/as-folio/…`): a base-path
+  mismatch. `astro.config.mjs` must have `site: 'https://sparikh9.github.io'` and
+  `base: ''`. Do not reintroduce `ASTRO_BASE` / `/as-folio`. See "How the URL / base
+  path is decided" above.
+
+- **Publications (or any React island) vanish in `yarn dev`**, with the browser
+  console showing `504 (Outdated Optimize Dep)` and `TypeError: jsxDEV is not a
+  function`: a **stale Vite dev cache**, dev-only. The server-rendered list is wiped
+  when hydration throws. Fix — stop `astro dev`, clear the cache, restart:
+
+  ```bash
+  rm -rf node_modules/.vite
+  yarn dev
+  ```
+
+  This never affects the production build (`jsxDEV` only exists in dev). To confirm
+  the real output, use `yarn build && yarn preview` instead of `yarn dev`.
+
+- **"Rate limit exceeded — please wait a few minutes"** while browsing the live
+  site: GitHub Pages throttling your IP after many rapid requests (heavy testing,
+  hard-refresh loops, Astro's hover-prefetch). Not a bug — wait a few minutes, or
+  test from another network / incognito. Normal visitors won't hit it.
+
+- **CI is red**: run the same checks locally (`yarn test:types`, `yarn lint`,
+  `yarn test`, `yarn build`). `yarn lint` (eslint `--fix`) and `yarn format`
+  (Prettier) auto-fix nearly all lint/formatting errors.
+
 ## Other remotes
 
 - `origin` → `sparikh9/sparikh9.github.io` (your site).
