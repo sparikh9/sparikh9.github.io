@@ -13,6 +13,7 @@ import {
   getYear,
   parseBibtex,
 } from '@utils/bibtex';
+import { jsonLdScript } from '@utils/jsonld';
 import yaml from 'js-yaml';
 
 import citationsRaw from '../../data/citations.yml?raw';
@@ -144,8 +145,8 @@ const breadcrumbLd = {
 
 <Page title={title} description={abstract ?? `${title} by ${authorsRaw}`}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+    <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
+    <script type="application/ld+json" set:html={jsonLdScript(breadcrumbLd)} />
     <!-- Highwire Press meta tags for Google Scholar indexing -->
     <meta name="citation_title" content={title} />
     {authorsRaw.split(', ').map((a) => <meta name="citation_author" content={a} />)}

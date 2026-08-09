@@ -5,6 +5,7 @@ import Footer from '@components/Footer.astro';
 import Navbar from '@components/Navbar.astro';
 import SearchTrigger from '@components/search/SearchTrigger.astro';
 import { site } from '@config/site';
+import { jsonLdScript } from '@utils/jsonld';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -53,7 +54,7 @@ const decls = [
 const colorOverrideStyle = decls ? `:root{${decls}}` : '';
 
 // Person JSON-LD for homepage — helps search engines associate content with the author
-const personJsonLd = isHome ? JSON.stringify({
+const personJsonLd = isHome ? jsonLdScript({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.author.name,
