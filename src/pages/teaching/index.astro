@@ -1,33 +1,54 @@
 ---
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 
 import IconCalendar from '~icons/fa-solid/calendar';
 
 const all = await getCollection('teaching');
 
-// Extract year from term string, e.g. "Fall 2024" → 2024
-function termYear(term?: string): number {
-  if (!term) return 0;
-  const m = term.match(/\d{4}/);
-  return m ? parseInt(m[0]) : 0;
+type Course = (typeof all)[number];
+type Offering = Course['data']['offerings'][number];
+
+// Rank an offering by recency. The academic year's first calendar year is the
+// fall term, so within a year the ordering is Odd/Fall < Winter < Even/Spring.
+function termRank(term: string): number {
+  const t = term.toLowerCase();
+  if (t.includes('odd') || t.includes('fall') || t.includes('autumn')) return 1;
+  if (t.includes('winter')) return 2;
+  if (t.includes('even') || t.includes('spring')) return 3;
+  return 0;
+}
+function offeringRank(o: Offering): number {
+  const startYear = parseInt(String(o.year).slice(0, 4)) || 0;
+  return startYear * 10 + termRank(o.term);
+}
+function courseRank(c: Course): number {
+  return Math.max(...c.data.offerings.map(offeringRank));
 }
 
-// Pre-render all entries
-const rendered = await Promise.all(all.map(async (c) => ({ entry: c, rendered: await render(c) })));
+// Sort a course's offerings most-recent-first for display.
+function sortedOfferings(c: Course): Offering[] {
+  return [...c.data.offerings].sort((a, b) => offeringRank(b) - offeringRank(a));
+}
 
-// Build year → entries map (sorted descending by year, then by importance)
-const byYear = new Map<number, typeof rendered>();
-for (const item of rendered) {
-  const year = termYear(item.entry.data.term);
-  if (!byYear.has(year)) byYear.set(year, []);
-  byYear.get(year)!.push(item);
+// Group courses by institution; institutions ordered by their most recent course.
+const byInstitution = new Map<string, Course[]>();
+for (const c of all) {
+  const inst = c.data.institution;
+  if (!byInstitution.has(inst)) byInstitution.set(inst, []);
+  byInstitution.get(inst)!.push(c);
 }
-for (const items of byYear.values()) {
-  items.sort((a, b) => (a.entry.data.importance ?? 999) - (b.entry.data.importance ?? 999));
+for (const courses of byInstitution.values()) {
+  courses.sort((a, b) => {
+    const diff = courseRank(b) - courseRank(a);
+    if (diff !== 0) return diff;
+    return (a.data.importance ?? 999) - (b.data.importance ?? 999);
+  });
 }
-const years = [...byYear.keys()].sort((a, b) => b - a);
+const institutions = [...byInstitution.entries()].sort(
+  ([, a], [, b]) => Math.max(...b.map(courseRank)) - Math.max(...a.map(courseRank))
+);
 
 const calendarId = site.teaching.calendarId;
 const timezone = site.teaching.timezone;
@@ -72,46 +93,56 @@ const timezone = site.teaching.timezone;
         )
       }
 
-      <!-- Courses grouped by year -->
+      <!-- Courses grouped by institution -->
       {
         all.length === 0 ? (
           <p style="color: var(--global-text-color-light);">No teaching entries yet.</p>
         ) : (
           <div class="courses">
-            {years.map((year) => (
-              <>
-                <h2 class="year">{year > 0 ? year : 'Other'}</h2>
-                <div class="course-list">
-                  {byYear.get(year)!.map(({ entry: course, rendered: { Content } }) => (
-                    <div class="course-item">
-                      <h3 class="course-title">
-                        {course.data.url ? (
-                          <a href={course.data.url} target="_blank" rel="noopener noreferrer">
-                            {course.data.title}
-                          </a>
-                        ) : (
-                          course.data.title
-                        )}
-                      </h3>
-                      <div class="course-meta">
-                        {course.data.code && <span class="course-term">{course.data.code}</span>}
-                        {course.data.term && <span class="course-term">{course.data.term}</span>}
-                        {course.data.institution && (
-                          <span class="course-instructor">{course.data.institution}</span>
-                        )}
+            {institutions.map(([institution, courses]) => (
+              <section class="institution-group">
+                <h2 class="institution">{institution}</h2>
+                <ul class="course-list">
+                  {courses.map((course) => (
+                    <li class="course-item">
+                      <div class="course-head">
+                        <span class="course-title">{course.data.title}</span>
+                        {course.data.code && <span class="course-code">{course.data.code}</span>}
                       </div>
                       {course.data.description && (
-                        <div class="course-description">
-                          <p>{course.data.description}</p>
-                        </div>
+                        <p class="course-description">{course.data.description}</p>
                       )}
-                      <div class="prose prose-sm mt-2 max-w-none">
-                        <Content />
-                      </div>
-                    </div>
+                      <ul class="offerings">
+                        {sortedOfferings(course).map((o) => {
+                          const code = o.code && o.code !== course.data.code ? o.code : undefined;
+                          const label = (
+                            <>
+                              {`${o.term} ${o.year}`}
+                              {o.level && <span class="offering-level"> · {o.level}</span>}
+                              {code && <span class="offering-code"> · {code}</span>}
+                              {o.ongoing && <span class="offering-ongoing"> · ongoing</span>}
+                            </>
+                          );
+                          const href = o.url?.startsWith('/')
+                            ? `${site.base}${o.url}`
+                            : o.url;
+                          return (
+                            <li class="offering">
+                              {href ? (
+                                <a class="offering-link" href={href}>
+                                  {label}
+                                </a>
+                              ) : (
+                                label
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </li>
                   ))}
-                </div>
-              </>
+                </ul>
+              </section>
             ))}
           </div>
         )
@@ -166,3 +197,71 @@ const timezone = site.teaching.timezone;
 
   document.addEventListener('astro:page-load', initCalendar);
 </script>
+
+<style>
+  .institution-group {
+    margin-top: 2rem;
+  }
+  .institution {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: var(--global-text-color);
+  }
+  .course-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .course-item {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.08));
+  }
+  .course-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .course-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--global-text-color);
+  }
+  .course-code {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+  }
+  .course-description {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+  .offerings {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    padding: 0;
+    margin: 0.5rem 0 0;
+  }
+  .offering {
+    font-size: 0.82rem;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+    background: var(--global-code-bg-color, rgba(0, 0, 0, 0.05));
+    padding: 0.15rem 0.55rem;
+    border-radius: 0.4rem;
+  }
+  .offering-link {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  .offering-link:hover {
+    text-decoration: underline;
+  }
+  .offering-ongoing {
+    color: var(--global-theme-color);
+    font-weight: 600;
+  }
+</style>

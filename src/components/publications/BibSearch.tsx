@@ -3,14 +3,7 @@ import { useMemo, useState } from 'react';
 import type { CoauthorMap } from '../../utils/authors';
 import { linkAuthors } from '../../utils/authors';
 import type { BibEntry } from '../../utils/bibtex';
-import {
-  getAuthors,
-  getBoolField,
-  getCleanBibtex,
-  getTitle,
-  getVenue,
-  getYear,
-} from '../../utils/bibtex';
+import { getAuthors, getTitle, getVenue, getYear } from '../../utils/bibtex';
 import { BadgeSet } from './BadgeSet';
 import { GoogleScholarBadge } from './GoogleScholarBadge';
 import { InspireHEPBadge } from './InspireHEPBadge';
@@ -42,8 +35,6 @@ interface Props {
   pdfDir?: string;
   /** UI labels — override for non-English sites. */
   labels?: Labels;
-  /** site.base value used to build links to individual publication detail pages. */
-  detailBase?: string;
   /** Parsed coauthors.yml — used to link co-author names to their profiles. */
   coauthors?: CoauthorMap;
   /** google_scholar_id → citation count (from citations.yml). */
@@ -54,12 +45,6 @@ interface Props {
   badges?: BadgeConfig;
 }
 
-function entryUrl(entry: BibEntry): string {
-  if (entry.fields.html) return entry.fields.html;
-  if (entry.fields.doi) return `https://doi.org/${entry.fields.doi}`;
-  return '';
-}
-
 function PublicationEntry({
   entry,
   maxAuthorLimit = 3,
@@ -68,7 +53,6 @@ function PublicationEntry({
   previewDir = '/assets/img/publication_preview/',
   pdfDir = '/assets/pdf/',
   labels = {},
-  detailBase,
   coauthors = {},
   citations = {},
   scholarUserId = '',
@@ -81,20 +65,17 @@ function PublicationEntry({
   previewDir?: string;
   pdfDir?: string;
   labels?: Labels;
-  detailBase?: string;
   coauthors?: CoauthorMap;
   citations?: Record<string, number>;
   scholarUserId?: string;
   badges?: BadgeConfig;
 }) {
   const [abstractOpen, setAbstractOpen] = useState(false);
-  const [bibtexOpen, setBibtexOpen] = useState(false);
   const [awardOpen, setAwardOpen] = useState(false);
 
   const abbr = entry.fields.abbr ?? '';
   const preview = entry.fields.preview ?? '';
   const title = getTitle(entry);
-  const url = entryUrl(entry);
   const authorsRaw = getAuthors(entry);
   const authorList = authorsRaw ? authorsRaw.split(', ') : [];
   const venue = getVenue(entry);
@@ -102,6 +83,8 @@ function PublicationEntry({
   const abstract = entry.fields.abstract ?? '';
   const doi = entry.fields.doi ?? '';
   const arxiv = entry.fields.arxiv ?? '';
+  // Title links straight to the DOI, falling back to arXiv when no DOI exists.
+  const titleUrl = doi ? `https://doi.org/${doi}` : arxiv ? `https://arxiv.org/abs/${arxiv}` : '';
   const hal = entry.fields.hal ?? '';
   const pdfPath = entry.fields.pdf ?? '';
   const supp = entry.fields.supp ?? '';
@@ -113,7 +96,6 @@ function PublicationEntry({
   const video = entry.fields.video ?? '';
   const hasAward = entry.fields.award ?? '';
   const awardName = entry.fields.award_name ?? '';
-  const bibtex_show = getBoolField(entry, 'bibtex_show');
   const annotation = entry.fields.annotation ?? '';
   const additionalInfo = entry.fields.additional_info ?? '';
 
@@ -174,12 +156,10 @@ function PublicationEntry({
 
         {/* Right column: content */}
         <div id={entry.key} className={contentColClass}>
-          {/* Title — links to internal detail page when available, otherwise to external URL */}
+          {/* Title — links directly to the DOI (or arXiv if no DOI) */}
           <div className="title">
-            {detailBase !== undefined ? (
-              <a href={`${detailBase}/publications/${entry.key}/`}>{title}</a>
-            ) : url ? (
-              <a href={url} target="_blank" rel="noopener noreferrer">
+            {titleUrl ? (
+              <a href={titleUrl} target="_blank" rel="noopener noreferrer">
                 {title}
               </a>
             ) : (
@@ -191,7 +171,7 @@ function PublicationEntry({
           {authorLinks.length > 0 && (
             <div className="author">
               {visibleAuthorLinks.map((al, i) => {
-                const isLast = i === visibleAuthorLinks.length - 1 && hiddenCount === 0;
+                const isLast = i === visibleAuthorLinks.length - 1;
                 const nameEl = al.isSelf ? <em>{al.name}</em> : <>{al.name}</>;
                 return (
                   <span key={i}>
@@ -285,25 +265,6 @@ function PublicationEntry({
                 HAL
               </a>
             )}
-            {bibtex_show && (
-              <button
-                className="bibtex btn btn-sm z-depth-0"
-                onClick={() => setBibtexOpen(!bibtexOpen)}
-                style={{ cursor: 'pointer', background: 'none' }}
-              >
-                {labels.bibtex ?? 'Bib'}
-              </button>
-            )}
-            {entry.fields.html && (
-              <a
-                href={entry.fields.html}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm z-depth-0"
-              >
-                HTML
-              </a>
-            )}
             {pdfPath && (
               <a
                 href={pdfHref}
@@ -384,11 +345,6 @@ function PublicationEntry({
                 Website
               </a>
             )}
-            {detailBase !== undefined && (
-              <a href={`${detailBase}/publications/${entry.key}/`} className="btn btn-sm z-depth-0">
-                Details
-              </a>
-            )}
           </div>
 
           {/* Metric badges row */}
@@ -433,13 +389,6 @@ function PublicationEntry({
               <p>{abstract}</p>
             </div>
           )}
-
-          {/* BibTeX hidden block — internal fields filtered out */}
-          {bibtex_show && (
-            <div className={`bibtex hidden${bibtexOpen ? 'open' : ''}`}>
-              <pre>{getCleanBibtex(entry)}</pre>
-            </div>
-          )}
         </div>
       </div>
     </li>
@@ -454,7 +403,6 @@ export function BibSearch({
   previewDir = '/assets/img/publication_preview/',
   pdfDir = '/assets/pdf/',
   labels = {},
-  detailBase,
   coauthors = {},
   citations = {},
   scholarUserId = '',
@@ -538,7 +486,6 @@ export function BibSearch({
                   previewDir={previewDir}
                   pdfDir={pdfDir}
                   labels={labels}
-                  detailBase={detailBase}
                   coauthors={coauthors}
                   citations={citations}
                   scholarUserId={scholarUserId}

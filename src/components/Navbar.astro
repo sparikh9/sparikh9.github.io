@@ -121,6 +121,7 @@ const items = site.navbar.items;
       }
 
       <!-- Search pill (desktop) -->
+      {site.features.search && (
       <button
         id="search-toggle"
         class="search-pill"
@@ -147,12 +148,14 @@ const items = site.navbar.items;
         <span class="search-pill-text">Search…</span>
         <kbd class="search-kbd">⌘K</kbd>
       </button>
+      )}
 
       <ThemeToggle />
     </div>
 
     <!-- Mobile controls (icon-only search + theme + hamburger) -->
     <div class="flex items-center gap-2 md:hidden">
+      {site.features.search && (
       <button
         id="search-toggle"
         aria-label="Search"
@@ -175,6 +178,7 @@ const items = site.navbar.items;
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </button>
+      )}
       <ThemeToggle />
       <button
         id="navbar-toggler"

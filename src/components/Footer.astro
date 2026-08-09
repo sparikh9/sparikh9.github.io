@@ -12,6 +12,7 @@ const isSticky = site.footer.position === 'sticky';
 const footerStyle = [
   'background-color: var(--global-footer-bg-color);',
   'color: var(--global-footer-text-color);',
+  'border-top: 1px solid var(--global-divider-color);',
   'padding: 1rem 0;',
   isSticky ? 'position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;' : 'margin-top: auto;',
 ].join(' ');

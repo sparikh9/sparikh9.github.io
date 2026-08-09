@@ -1,5 +1,4 @@
 ---
-import { site } from '@config/site';
 import { withBase } from '@utils/base';
 import type { CollectionEntry } from 'astro:content';
 
@@ -8,8 +7,10 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const href = project.data.redirect ?? project.data.url ?? `${site.base}/projects/${project.id}/`;
-const isExternal = !!project.data.redirect;
+// Internal project detail pages are disabled for now — only link out when an
+// explicit external URL is set. With no url/redirect the card is plain text.
+const href = project.data.redirect ?? project.data.url;
+const isExternal = !!href;
 ---
 
 <div class="col">
@@ -32,14 +33,20 @@ const isExternal = !!project.data.redirect;
     }
     <div class="card-body">
       <h2 class="card-title">
-        <a
-          href={href}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener noreferrer' : undefined}
-          class="card-title-link"
-        >
-          {project.data.title}
-        </a>
+        {
+          href ? (
+            <a
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              class="card-title-link"
+            >
+              {project.data.title}
+            </a>
+          ) : (
+            <span class="card-title-link">{project.data.title}</span>
+          )
+        }
       </h2>
       {project.data.description && <p class="card-text">{project.data.description}</p>}
       {

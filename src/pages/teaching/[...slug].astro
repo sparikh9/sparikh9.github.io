@@ -1,0 +1,78 @@
+---
+import { site } from '@config/site';
+import Page from '@layouts/Page.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const instances = await getCollection('teachingInstances');
+  return instances.map((instance) => ({
+    params: { slug: instance.id },
+    props: { instance },
+  }));
+}
+
+const { instance } = Astro.props;
+const { Content } = await render(instance);
+const { title, code, term, level, institution, description } = instance.data;
+
+const meta = [code, level, term, institution].filter(Boolean);
+---
+
+<Page title={title} description={description}>
+  <div class="post">
+    <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+      <a href={`${site.base}/teaching/`} class="breadcrumb-link">← Teaching</a>
+    </nav>
+
+    <header class="post-header">
+      <h1 class="post-title">{title}</h1>
+      {
+        meta.length > 0 && (
+          <div class="course-meta">
+            {meta.map((m) => (
+              <span>{m}</span>
+            ))}
+          </div>
+        )
+      }
+      {description && <p class="post-description">{description}</p>}
+    </header>
+
+    <article class="prose max-w-none">
+      <Content />
+    </article>
+  </div>
+</Page>
+
+<style>
+  .post {
+    padding-top: 0;
+  }
+  .breadcrumb-link {
+    color: var(--global-theme-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .post-header {
+    margin: 1rem 0 2rem;
+  }
+  .post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    font-family: var(--font-sans);
+    margin-bottom: 0.5rem;
+  }
+  .course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  .post-description {
+    font-size: 1.05rem;
+    color: var(--global-text-color-light);
+  }
+</style>

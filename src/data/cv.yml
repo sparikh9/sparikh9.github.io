@@ -2,128 +2,92 @@
 # Used by the CV page when site.cv.format is 'rendercv'.
 
 cv:
-  name: Albert Einstein
-  location: Princeton, NJ
-  email: einstein@example.com
-  phone: tel:+1-000-000-0000
-  website: https://example.github.io
-  summary: A German-born theoretical physicist widely regarded as one of the greatest scientists of all time. Best known for developing the theory of relativity, the most important pillar along with quantum mechanics of modern physics.
+  name: Sarthak Parikh
+  location: New Delhi, India
+  email: sarthak@physics.iitd.ac.in
+  # website: https://orcid.org/0000-0002-5831-3873
+  summary: >-
+    Assistant Professor of Physics at IIT Delhi working in theoretical and
+    mathematical physics. Research interests include gauge/gravity duality (the AdS/CFT correspondence),
+    conformal field theory, p-adic field theories, and
+    discretizations of spacetime, and quantum computation and
+    information theory.
   social_networks:
-    - network: GitHub
-      username: example
     - network: LinkedIn
-      username: example
+      username: sarthak-parikh
 
   sections:
     education:
-      - institution: University of Zurich
+      - institution: Princeton University
         area: Physics
         degree: PhD
-        start_date: 1900
-        end_date: 1905
-        highlights:
-          - 'Thesis: "A New Determination of Molecular Dimensions"'
-          - 'Supervisor: Alfred Kleiner'
+        end_date: 2017
 
-      - institution: ETH Zurich
-        area: Mathematics and Physics Teaching Diploma
-        degree: Diploma
-        start_date: 1896
-        end_date: 1900
+      - institution: Princeton University
+        area: Physics
+        degree: MA
+        end_date: 2014
+
+      - institution: Indian Institute of Science Education & Research, Pune
+        area: Physics
+        degree: BS-MS
+        end_date: 2012
 
     experience:
-      - company: Institute for Advanced Study
-        position: Professor
-        location: Princeton, NJ
-        start_date: 1933
+      - company: Indian Institute of Technology Delhi
+        position: Assistant Professor of Physics
+        location: New Delhi, India
+        start_date: 2022
         end_date: present
-        highlights:
-          - Developed unified field theory research program
-          - Mentored generations of physicists and mathematicians
-          - Contributed to foundations of quantum mechanics debates
+        # highlights:
+        #   - Research in quantum computing, holography, and mathematical physics.
+        #   - Teaching graduate and undergraduate physics courses.
 
-      - company: University of Berlin
-        position: Professor and Director
-        location: Berlin, Germany
-        start_date: 1914
-        end_date: 1933
-        highlights:
-          - Developed the general theory of relativity (1915)
-          - Predicted gravitational waves and black holes
-          - Awarded Nobel Prize in Physics (1921)
+      - company: California Institute of Technology
+        position: Postdoctoral Scholar Teaching Fellow
+        location: Pasadena, CA, USA
+        start_date: 2020
+        end_date: 2021
+        # highlights:
+        #   - Research on p-adic AdS/CFT, conformal blocks, and quantum error-correction.
+        #   - Taught undergraduate and topics courses in the Department of Mathematics.
 
-      - company: University of Zurich
-        position: Associate Professor
-        location: Zurich, Switzerland
-        start_date: 1909
-        end_date: 1911
-
-      - company: Swiss Patent Office
-        position: Technical Expert (Third Class)
-        location: Bern, Switzerland
-        start_date: 1902
-        end_date: 1909
-        highlights:
-          - Evaluated patent applications while conducting independent research
-          - Published four landmark papers in 1905 (Annus Mirabilis)
-
-    publications:
-      - title: 'On the Electrodynamics of Moving Bodies'
-        authors:
-          - Albert Einstein
-        doi: 10.1002/andp.19053221004
-        date: 1905-06
-        journal: Annalen der Physik
-
-      - title: 'Does the Inertia of a Body Depend Upon Its Energy Content?'
-        authors:
-          - Albert Einstein
-        doi: 10.1002/andp.19053231314
-        date: 1905-09
-        journal: Annalen der Physik
-
-      - title: 'Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?'
-        authors:
-          - Albert Einstein
-          - Boris Podolsky
-          - Nathan Rosen
-        doi: 10.1103/PhysRev.47.777
-        date: 1935-05
-        journal: Physical Review
-
-      - title: 'On the General Theory of Relativity'
-        authors:
-          - Albert Einstein
-        date: 1915-11
-        journal: Prussian Academy of Sciences
+      - company: California Institute of Technology
+        position: Olga Taussky & John Todd Research Instructor
+        location: Pasadena, CA, USA
+        start_date: 2017
+        end_date: 2020
+        # highlights:
+        #   - Research on p-adic AdS/CFT, conformal blocks, and quantum error-correction.
+        #   - Taught undergraduate and topics courses in the Department of Mathematics.
 
     awards:
-      - name: Nobel Prize in Physics
-        date: '1921'
-        issuer: Royal Swedish Academy of Sciences
+      - name: Google India Research Award
+        date: '2023'
+        issuer: Google
+        # highlights:
+        #   - For research in Quantum Computing.
+
+      - name: India Science Book Fellowship
+        date: '2023'
+        issuer: Foundation for Advancing Science and Technology (FAST) – India
         highlights:
-          - 'For services to theoretical physics, and especially for his discovery of the law of the photoelectric effect'
+          - To write a graphic novel on quantum mechanics for a general audience.
 
-      - name: Copley Medal
-        date: '1925'
-        issuer: Royal Society
+      - name: Startup Research Grant
+        date: '2023'
+        issuer: SERB, Department of Science and Technology, Government of India
 
-      - name: Max Planck Medal
-        date: '1929'
-        issuer: German Physical Society
-
-    skills:
-      - label: Theoretical Physics
-        details: General Relativity, Special Relativity, Quantum Mechanics, Statistical Mechanics
-      - label: Mathematics
-        details: Differential Geometry, Tensor Calculus, Riemannian Geometry
-      - label: Languages
-        details: German (native), English (fluent), French (proficient)
+      - name: Teaching Excellence Award
+        date: '2022'
+        issuer: IIT Delhi
+        highlights:
+          - For the first-year BTech introductory physics course on quantum mechanics (PYL101), AY 2021–22.
 
     interests:
-      - label: Music
-        details: Violin, Mozart, Bach
-      - label: Philosophy
-        details: Spinoza, Mach, Kant
-      - label: Sailing
-        details: Long Island Sound, Swiss lakes
+      - label: Holography
+        details: AdS/CFT correspondence, AdS Feynman diagrams
+      - label: Mathematical physics
+        details: p-adic field theories, discrete models of spacetime, graph theory
+      - label: Quantum information
+        details: Quantum computation and information theory, quantum error-correction

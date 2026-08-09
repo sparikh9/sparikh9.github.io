@@ -1,0 +1,59 @@
+---
+import SocialLinks from '@components/SocialLinks.astro';
+import { site } from '@config/site';
+import Page from '@layouts/Page.astro';
+---
+
+<Page title="Contact" description={`Contact ${site.author.name}`}>
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">contact</h1>
+    </header>
+
+    <article class="prose max-w-none">
+      <p>
+        The best way to reach me is by email at{' '}
+        <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.
+      </p>
+      <h3> Students </h3>
+      <p> Motivated PhD students with strong academic background in theoretical high-energy physics or mathematical physics are encouraged to apply to the physics PhD program at IIT Delhi <a href='https://ecampus.iitd.ac.in/PGADM/login' target='_blank'>https://ecampus.iitd.ac.in/PGADM/login</a> as well as reach out to me.
+      </p>
+
+      <p> I am always looking for motivated MSc/Bachelors students with strong interest in theoretical physics or mathematical physics. I encourage you to drop me an email with your CV, your interests, and availability for a physical meeting.
+      </p>
+
+      <!-- <div class="address" set:html={site.author.moreInfo} /> -->
+      <div class="address">
+    <p> GPF 25, Mahatma Gandhi Gramodaya Parisar (Micromodel) <a href='/assets/img/directions.jpg' target='_blank'>directions</a></p>
+      <p>Department of Physics</p>
+      <p>IIT Delhi, Hauz Khas</p>
+      <p>New Delhi 110016, India</p>
+    </div>
+
+      <div class="social mt-6">
+        <div class="contact-icons">
+          <SocialLinks />
+        </div>
+      </div>
+    </article>
+  </div>
+</Page>
+
+<style>
+  .post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    font-family: var(--font-sans);
+    text-transform: lowercase;
+    margin-bottom: 1.25rem;
+  }
+  .address :global(p) {
+    margin: 0;
+    color: var(--global-text-color-light);
+    line-height: 1.6;
+  }
+  .address {
+    margin-top: 1rem;
+  }
+</style>

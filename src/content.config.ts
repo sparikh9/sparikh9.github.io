@@ -129,6 +129,25 @@ const people = defineCollection({
     importance: z.number().optional().default(999),
     /** 'current' | 'alumni' */
     group: z.enum(['current', 'alumni']).optional().default('current'),
+    /**
+     * For alumni: which degree they completed with the group.
+     * Controls which sub-list they appear under on the People page.
+     */
+    level: z.enum(['phd', 'masters', 'bachelors', 'postdoc', 'other']).optional(),
+    /** Year the degree/position ended — used to sort alumni (newest first). */
+    year: z.number().optional(),
+    /**
+     * Time in the group, shown right after the name (e.g. "2019–20" for alumni,
+     * "2022–" for current members). Hidden for alumni when the years toggle is off.
+     */
+    years: z.coerce.string().optional(),
+    /** Where they are now / next position (shown after "Next:" in alumni lists). */
+    next: z.string().optional(),
+    /**
+     * Year (and any fellowship note) of the next position, e.g. "NSF Fellowship, 2020–".
+     * Shown in parentheses after `next`; hidden for alumni when the years toggle is off.
+     */
+    nextYear: z.coerce.string().optional(),
   }),
 });
 
@@ -138,19 +157,64 @@ const teaching = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/teaching' }),
   schema: z.object({
     title: z.string(),
-    /** Short code like 'PHY 101'. */
+    /** Course code shared across offerings, e.g. 'PYL749'. Per-offering codes override this. */
     code: z.string().optional(),
     description: z.string().optional(),
-    /** Term, e.g. 'Spring 2024'. */
-    term: z.string().optional(),
-    /** Institution. */
-    institution: z.string().optional(),
-    /** Course URL or syllabus. */
-    url: z.string().url().optional(),
-    /** Sort order. */
+    /** Institution, e.g. 'IIT Delhi'. Courses are grouped by this on the teaching page. */
+    institution: z.string(),
+    /**
+     * Every semester this course was taught, most-recent-first order not required
+     * (the page sorts them). Multiple levels of the same course (e.g. BTech + MSc
+     * Quantum Mechanics 1) are clubbed here and distinguished via `level`.
+     */
+    offerings: z
+      .array(
+        z.object({
+          /** Academic year span, e.g. '2025-26'. Used for sorting; the first year is the fall term. */
+          year: z.coerce.string(),
+          /** Term within the academic year: 'Odd' | 'Even' | 'Winter' | 'Spring'. */
+          term: z.string(),
+          /** Optional level tag shown in parentheses, e.g. 'BTech' | 'MSc'. */
+          level: z.string().optional(),
+          /** Per-offering course code, overrides the course-level `code` for this line. */
+          code: z.string().optional(),
+          /** Marks the currently-running offering (adds an 'ongoing' badge). */
+          ongoing: z.boolean().optional().default(false),
+          /**
+           * Link for this specific offering. Either an internal path starting
+           * with '/' (e.g. '/teaching/quantum-mechanics-1/msc-2022-23/', which
+           * the page prefixes with `site.base`) or a full external URL.
+           */
+          url: z.string().optional(),
+        })
+      )
+      .min(1),
+    /** Sort order tiebreaker within an institution when recency is equal. */
     importance: z.number().optional().default(999),
-    /** 'current' | 'past' */
-    category: z.enum(['current', 'past']).optional().default('current'),
+  }),
+});
+
+// ─── Teaching instances ──────────────────────────────────────────────────────
+// One page per specific offering of a course (e.g. QM1 BTech vs MSc, or a given
+// semester of Chaos). Nested folders map to nested URLs:
+//   src/content/teaching-instances/quantum-mechanics-1/msc-2022-23.md
+//     → /teaching/quantum-mechanics-1/msc-2022-23/
+// Link an offering to its page by setting `url` on that offering in the parent
+// `teaching` entry.
+const teachingInstances = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/teaching-instances' }),
+  schema: z.object({
+    title: z.string(),
+    /** id of the parent course in the `teaching` collection, e.g. 'quantum-mechanics-1'. */
+    parent: z.string().optional(),
+    /** Course code for this specific offering, e.g. 'PYL122'. */
+    code: z.string().optional(),
+    /** Human-readable term for this offering, e.g. 'Even 2022-23'. */
+    term: z.string().optional(),
+    /** Level tag, e.g. 'BTech' | 'MSc'. */
+    level: z.string().optional(),
+    institution: z.string().optional(),
+    description: z.string().optional(),
   }),
 });
 
@@ -203,4 +267,12 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { posts, projects, people, teaching, announcements, books };
+export const collections = {
+  posts,
+  projects,
+  people,
+  teaching,
+  teachingInstances,
+  announcements,
+  books,
+};

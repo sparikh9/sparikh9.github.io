@@ -1124,6 +1124,75 @@
     line-height: 1.7;
   }
 
+  /* Vertical rhythm for Markdown body content (about page, course pages, …). */
+  .prose p {
+    margin: 0 0 1rem;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--global-text-color);
+    margin: 2rem 0 0.75rem;
+  }
+
+  .prose h1 {
+    font-size: 1.6rem;
+  }
+  .prose h2 {
+    font-size: 1.3rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .prose h3 {
+    font-size: 1.1rem;
+  }
+  .prose h4 {
+    font-size: 1rem;
+  }
+
+  /* Tighten the gap when a heading is the very first element in the body. */
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li {
+    margin-bottom: 0.35rem;
+    padding-left: 0.25rem;
+  }
+  .prose li > ul,
+  .prose li > ol {
+    margin: 0.35rem 0 0.5rem;
+  }
+
+  .prose blockquote {
+    margin: 0 0 1rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--global-divider-color);
+    color: var(--global-text-color-light);
+  }
+
+  .prose hr {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
   .prose a {
     color: var(--global-theme-color);
   }

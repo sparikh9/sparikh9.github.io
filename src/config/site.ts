@@ -32,10 +32,10 @@ export const site = {
   // ─── Identity ──────────────────────────────────────────────────────────────
 
   /** Site title. Shown in the browser tab and navbar. */
-  title: 'Albert Einstein',
+  title: 'Sarthak Parikh',
 
   /** Site description. Used in meta tags. */
-  description: 'A simple, clean, and responsive Astro template for academics. Powered by as-folio.',
+  description: 'Sarthak Parikh — Assistant Professor of Physics at IIT Delhi. Theoretical and mathematical physics: holography, quantum information, p-adic field theories.',
 
   /** Language code for the site. */
   lang: 'en',
@@ -44,10 +44,10 @@ export const site = {
 
   author: {
     /** Full name shown in navbar, about page heading, and footer. */
-    name: 'Albert Einstein',
+    name: 'Sarthak Parikh',
 
     /** Short email address (used in social links). */
-    email: 'einstein@example.com',
+    email: 'sarthak@physics.iitd.ac.in',
 
     /** Path to profile photo. Place image in public/assets/img/. */
     avatar: '/assets/img/prof_pic.jpg',
@@ -56,18 +56,15 @@ export const site = {
      * Subtitle below your name on the about page.
      * HTML is supported.
      */
-    subtitle: `Theoretical Physicist
+    subtitle: `Assistant Professor of Physics
       &nbsp;·&nbsp;
-      <a href="https://en.wikipedia.org/wiki/Institute_for_Advanced_Study">Institute for Advanced Study</a>,
-      Princeton`,
+      <a href="https://physics.iitd.ac.in/">Indian Institute of Technology Delhi</a>`,
 
     /**
      * Address block below profile photo.
      * HTML is supported.
      */
-    moreInfo: `<p>Institute for Advanced Study</p>
-      <p>Einstein Drive</p>
-      <p>Princeton, NJ 08540</p>`,
+    moreInfo: ``,
   },
 
   // ─── Social links ──────────────────────────────────────────────────────────
@@ -79,27 +76,27 @@ export const site = {
   //   bluesky_handle, medium_username, cv_pdf, rss_icon
 
   socials: {
-    email: 'einstein@example.com',
+    email: 'sarthak@physics.iitd.ac.in',
     x_username: undefined as string | undefined,
-    linkedin_username: undefined as string | undefined,
+    linkedin_username: 'sarthak-parikh',
     github_username: undefined as string | undefined,
     gitlab_username: undefined as string | undefined,
     /** Google Scholar user ID — the part after user= in your Scholar URL */
-    scholar_userid: 'qc6CJjYAAAAJ',
-    orcid_id: undefined as string | undefined,
+    scholar_userid: 'pyhlpl0AAAAJ',
+    orcid_id: '0000-0002-5831-3873',
     /** Inspire HEP author ID */
-    inspire_id: '1010907',
+    inspire_id: '1077955',
     researchgate_username: undefined as string | undefined,
-    arxiv_id: undefined as string | undefined,
+    arxiv_id: 'parikh_s_1',
     youtube_id: undefined as string | undefined,
     instagram_username: undefined as string | undefined,
     mastodon_url: undefined as string | undefined,
     bluesky_handle: undefined as string | undefined,
     medium_username: undefined as string | undefined,
     /** Path to CV PDF in public/assets/pdf/ */
-    cv_pdf: '/assets/pdf/example_pdf.pdf',
+    cv_pdf: undefined as string | undefined,
     /** Show RSS icon in social links */
-    rss_icon: true,
+    rss_icon: false,
   },
 
   // ─── Navigation ────────────────────────────────────────────────────────────
@@ -118,19 +115,12 @@ export const site = {
      */
     items: [
       { label: 'about', href: '/' },
-      { label: 'blog', href: '/blog/' },
       { label: 'publications', href: '/publications/' },
-      { label: 'projects', href: '/projects/' },
-      { label: 'repositories', href: '/repositories/' },
+      { label: 'research', href: '/projects/' },
+      { label: 'teaching', href: '/teaching/' },
+      { label: 'people', href: '/people/' },
       { label: 'cv', href: '/cv/' },
-      {
-        label: 'more',
-        children: [
-          { label: 'teaching', href: '/teaching/' },
-          { label: 'people', href: '/people/' },
-          { label: 'books', href: '/books/' },
-        ],
-      },
+      { label: 'contact', href: '/contact/' },
     ] as NavItem[],
   },
 
@@ -141,8 +131,8 @@ export const site = {
      * Text shown in footer. HTML is supported.
      * Leave empty string to hide.
      */
-    text: `Powered by <a href="https://github.com/dadangnh/as-folio" target="_blank" rel="noopener noreferrer">as-folio</a>.
-      Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.`,
+    /* text: `Powered by <a href="https://github.com/dadangnh/as-folio" target="_blank" rel="noopener noreferrer">as-folio</a>.
+      Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.`, */
     /** Show "Last updated" timestamp in footer. */
     lastUpdated: false,
     /** Path to impressum/legal page (EU GDPR). Leave undefined to hide. */
@@ -166,7 +156,7 @@ export const site = {
      */
     format: 'rendercv' as 'rendercv' | 'jsonresume',
     /** Path to CV PDF for the download button in public/assets/pdf/. */
-    pdfPath: '/assets/pdf/example_pdf.pdf',
+    pdfPath: '' as string,
   },
 
   // ─── Blog ──────────────────────────────────────────────────────────────────
@@ -214,7 +204,7 @@ export const site = {
 
   latestPosts: {
     /** Show latest blog posts section on the about page. */
-    enabled: true,
+    enabled: false,
     scrollable: true,
     limit: 3 as number | undefined,
   },
@@ -230,7 +220,7 @@ export const site = {
     /** Enable dark/light mode toggle in navbar. */
     darkmode: true,
     /** Enable ⌘K search. */
-    search: true,
+    search: false,
     /** Enable reading progress bar on blog posts. */
     progressBar: true,
     /** Show back-to-top button. */
@@ -328,9 +318,9 @@ export const site = {
      * Set to a calendar address like 'user@gmail.com' to show the embed.
      * Leave empty string to hide the calendar section entirely.
      */
-    calendarId: 'test@gmail.com' as string,
+    calendarId: '' as string,
     /** Timezone for the Google Calendar embed (e.g., 'America/New_York'). */
-    timezone: 'America/New_York' as string,
+    timezone: 'Asia/Kolkata' as string,
   },
 
   // ─── Publications ─────────────────────────────────────────────────────────
@@ -350,7 +340,7 @@ export const site = {
      * Max number of authors shown before "and N more..." link.
      * Set to undefined to always show all authors.
      */
-    maxAuthorLimit: 3 as number | undefined,
+    maxAuthorLimit: 20 as number | undefined,
     /** Enable thumbnail images for publications (if `preview` set in BibTeX). */
     thumbnails: true,
     /**
@@ -403,16 +393,27 @@ export const site = {
     disqusShortname: '' as string,
   },
 
+  // ─── People page ──────────────────────────────────────────────────────────
+
+  people: {
+    /**
+     * Show years for alumni — both the years they were in the group (after their
+     * name) and the year/fellowship note on their next position.
+     * Set to false to hide all alumni years at once.
+     */
+    showAlumniYears: true,
+  },
+
   // ─── Page copy ────────────────────────────────────────────────────────────
 
   pages: {
     projects: {
       /** Description shown below the "projects" heading on the projects page. */
-      description: 'A growing collection of your cool projects.',
+      description: 'Research themes and ongoing projects. Use the filters to browse by topic.',
     },
     teaching: {
       /** Description shown below the "teaching" heading on the teaching page. */
-      description: 'Course materials, schedules, and resources for classes taught.',
+      description: 'Courses taught, most recent first.',
     },
   },
 
