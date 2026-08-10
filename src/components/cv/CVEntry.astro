@@ -12,9 +12,19 @@ interface Props {
   highlights?: string[];
   /** URL to make the title a link. */
   url?: string;
+  /** Render the subtitle at normal weight (e.g. institution names). */
+  subtitleNormal?: boolean;
 }
 
-const { title, subtitle, location, dates, highlights = [], url } = Astro.props;
+const {
+  title,
+  subtitle,
+  location,
+  dates,
+  highlights = [],
+  url,
+  subtitleNormal = false,
+} = Astro.props;
 ---
 
 <li class="list-group-item">
@@ -62,7 +72,10 @@ const { title, subtitle, location, dates, highlights = [], url } = Astro.props;
       }
       {
         subtitle && (
-          <h6 class="ml-md-4 ml-1" style="font-size: 0.95rem;">
+          <h6
+            class="ml-md-4 ml-1"
+            style={`font-size: 0.95rem;${subtitleNormal ? ' font-weight: 400;' : ''}`}
+          >
             {subtitle}
           </h6>
         )
