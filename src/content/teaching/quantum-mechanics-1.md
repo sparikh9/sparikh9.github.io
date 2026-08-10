@@ -8,6 +8,7 @@ offerings:
     term: Even
     level: BTech
     code: PYL122
+    url: /teaching/quantum-mechanics-1/btech-2022-23/
   - year: 2022-23
     term: Odd
     level: MSc

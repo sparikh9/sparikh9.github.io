@@ -7,4 +7,5 @@ offerings:
   - year: 2023-24
     term: Even
     code: PYL743
+    url: /teaching/group-theory/even-2023-24/
 ---
