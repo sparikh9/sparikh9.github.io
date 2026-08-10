@@ -102,7 +102,7 @@ Issues we actually hit, and their real causes:
 
 - **Publications (or any React island) vanish in `yarn dev`**, with the browser
   console showing `504 (Outdated Optimize Dep)` and `TypeError: jsxDEV is not a
-  function`: a **stale Vite dev cache**, dev-only. The server-rendered list is wiped
+function`: a **stale Vite dev cache**, dev-only. The server-rendered list is wiped
   when hydration throws. Fix — stop `astro dev`, clear the cache, restart:
 
   ```bash

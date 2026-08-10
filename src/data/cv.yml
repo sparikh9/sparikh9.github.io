@@ -4,7 +4,7 @@
 cv:
   name: Sarthak Parikh
   location: New Delhi, India
-  email: sarthak@physics.iitd.ac.in
+  email: sarthak at physics dot iitd dot ac dot in
   # website: https://orcid.org/0000-0002-5831-3873
   summary: >-
     Assistant Professor of Physics at IIT Delhi working in theoretical and
@@ -19,7 +19,7 @@ cv:
   sections:
     education:
       - institution: Princeton University
-        area: Physics
+        area: Theoretical Physics
         degree: PhD
         end_date: 2017
 

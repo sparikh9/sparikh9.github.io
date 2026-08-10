@@ -126,6 +126,13 @@
     scrollbar-color: var(--global-divider-color) transparent;
   }
 
+  /* Slightly taller scroll area on mobile so more news items are visible. */
+  @media (max-width: 767px) {
+    .scrollable-list {
+      max-height: 440px;
+    }
+  }
+
   /* ─── MDB z-depth shadow system (all 5 levels, matches al-folio) ─── */
   .z-depth-0 {
     box-shadow: none !important;

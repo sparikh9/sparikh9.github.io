@@ -33,12 +33,15 @@ type SocialLink = {
   href: string;
   label: string;
   Icon: typeof IconGithub;
+  /** Same-tab internal link (no target=_blank / rel). */
+  internal?: boolean;
 };
 
 const links: SocialLink[] = [];
 
 if (s.email) {
-  links.push({ href: `mailto:${s.email}`, label: 'Email', Icon: IconEnvelope });
+  // Link to the contact page instead of a mailto: (avoids exposing a harvestable address).
+  links.push({ href: `${site.base}/contact/`, label: 'Email', Icon: IconEnvelope, internal: true });
 }
 if (s.x_username) {
   links.push({
@@ -149,8 +152,8 @@ if (s.rss_icon) {
         href={link.href}
         aria-label={link.label}
         title={link.label}
-        target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-        rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+        target={link.internal ? undefined : '_blank'}
+        rel={link.internal ? undefined : 'noopener noreferrer'}
         style="color: var(--global-text-color); text-decoration: none; transition: color 0.15s;"
         class="social-link"
       >

@@ -12,25 +12,11 @@ import Page from '@layouts/Page.astro';
 
     <article class="prose max-w-none">
       <p>
-        The best way to reach me is by email at{' '}
-        <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.
-      </p>
-      <h3>Students</h3>
-      <p>
-        Motivated PhD students with strong academic background in theoretical high-energy physics or
-        mathematical physics are encouraged to apply to the physics PhD program at IIT Delhi <a
-          href="https://ecampus.iitd.ac.in/PGADM/login"
-          target="_blank">https://ecampus.iitd.ac.in/PGADM/login</a
-        > as well as reach out to me.
+        The best way to reach me is by email at{': '}
+        <span class="email">sarthak at physics.iitd.ac.in</span>.
       </p>
 
-      <p>
-        I am always looking for motivated MSc/Bachelors students with strong interest in theoretical
-        physics or mathematical physics. I encourage you to drop me an email with your CV, your
-        interests, and availability for a physical meeting.
-      </p>
-
-      <!-- <div class="address" set:html={site.author.moreInfo} /> -->
+      <h3>Office Address</h3>
       <div class="address">
         <p>
           GPF 25, Mahatma Gandhi Gramodaya Parisar (Micromodel) <a
@@ -38,6 +24,13 @@ import Page from '@layouts/Page.astro';
             target="_blank">directions</a
           >
         </p>
+        <p>IIT Delhi, Hauz Khas</p>
+        <p>New Delhi 110016, India</p>
+      </div>
+
+      <h3>Mailing Address</h3>
+      <div class="address">
+        <p>Sarthak Parikh</p>
         <p>Department of Physics</p>
         <p>IIT Delhi, Hauz Khas</p>
         <p>New Delhi 110016, India</p>

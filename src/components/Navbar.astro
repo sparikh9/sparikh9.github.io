@@ -289,6 +289,32 @@ const items = site.navbar.items;
 </script>
 
 <style>
+  /* ── Mobile collapse: compact dropdown anchored under the hamburger ──── */
+  @media (max-width: 767px) {
+    #navbar-collapse:not(.hidden) {
+      position: absolute;
+      top: 57px;
+      right: 0.5rem;
+      left: auto;
+      width: max-content;
+      max-width: calc(100vw - 1rem);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 6px;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.12),
+        0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    /* Text hugs the hamburger side (right) rather than the far left. */
+    #navbar-collapse:not(.hidden) > a,
+    #navbar-collapse:not(.hidden) .mobile-dropdown-children > a {
+      text-align: right;
+    }
+    #navbar-collapse:not(.hidden) .mobile-dropdown-trigger {
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+  }
+
   /* ── Hamburger animation ────────────────────────────────────────────── */
   .icon-bar {
     transition: all 0.2s;
@@ -452,7 +478,6 @@ const items = site.navbar.items;
           collapse?.classList.remove('hidden');
           toggler.setAttribute('aria-expanded', 'true');
           toggler.classList.remove('collapsed');
-          document.body.style.overflow = 'hidden';
         }
       },
       { signal },

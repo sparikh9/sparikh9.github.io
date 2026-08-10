@@ -63,8 +63,19 @@ const renderedAnnouncements = await Promise.all(
     </header>
 
     <article>
-      <!-- Profile photo (floats right by default) -->
-      <ProfilePhoto align="right" />
+      <!-- Profile photo (floats right by default) with social icons below -->
+      <ProfilePhoto align="right">
+        <p class="profile-email">sarthak at physics.iitd.ac.in</p>
+        {
+          site.socials && (
+            <div class="social mt-2">
+              <div class="contact-icons">
+                <SocialLinks />
+              </div>
+            </div>
+          )
+        }
+      </ProfilePhoto>
 
       <div class="clearfix">
         <!-- Bio content from about.mdx -->
@@ -72,17 +83,6 @@ const renderedAnnouncements = await Promise.all(
           <AboutContent />
         </div>
       </div>
-
-      <!-- Social icons -->
-      {
-        site.socials && (
-          <div class="social mt-6">
-            <div class="contact-icons">
-              <SocialLinks />
-            </div>
-          </div>
-        )
-      }
 
       <!-- Announcements / News -->
       {
@@ -224,6 +224,30 @@ const renderedAnnouncements = await Promise.all(
       }
     </article>
   </div>
+
+  {/* StatCounter (invisible tracker) — kept on the homepage across all builds */}
+  <script is:inline type="text/javascript">
+    var sc_project = 13341715;
+    var sc_invisible = 1;
+    var sc_security = '14d6ad48';
+  </script>
+  <script
+    is:inline
+    type="text/javascript"
+    src="https://www.statcounter.com/counter/counter.js"
+    async></script>
+  <noscript>
+    <div class="statcounter">
+      <a title="Web Analytics" href="https://statcounter.com/" target="_blank">
+        <img
+          class="statcounter"
+          src="https://c.statcounter.com/13341715/0/14d6ad48/1/"
+          alt="Web Analytics"
+          referrerpolicy="no-referrer-when-downgrade"
+        />
+      </a>
+    </div>
+  </noscript>
 </Base>
 
 <style>
@@ -240,5 +264,11 @@ const renderedAnnouncements = await Promise.all(
   .desc {
     font-size: 1rem;
     margin-bottom: 1rem;
+  }
+  .profile-email {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    word-break: break-word;
   }
 </style>
