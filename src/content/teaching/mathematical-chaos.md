@@ -5,13 +5,15 @@ institution: Caltech
 description: An introduction to chaos theory and fractals in the context of dynamical systems.
 importance: 1
 offerings:
-  - year: 2021-22
-    term: Spring
-    url: /teaching/mathematical-chaos/spring-2021-22/
   - year: 2020-21
     term: Spring
+    url: /teaching/mathematical-chaos/spring-2020-21/
   - year: 2019-20
     term: Spring
+    url: /teaching/mathematical-chaos/spring-2019-20/
   - year: 2018-19
+    term: Spring
+    url: /teaching/mathematical-chaos/spring-2018-19/
+  - year: 2017-18
     term: Spring
 ---
