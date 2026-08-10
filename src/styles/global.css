@@ -433,6 +433,12 @@
       display: block;
     }
   }
+  /* Mobile: profile stacks above the bio, so add a gap below it. */
+  @media (max-width: 575px) {
+    .profile {
+      margin-bottom: 1.25rem;
+    }
+  }
 
   /* ─── Social icons (matches al-folio .social) ───────────────────── */
   .social {
