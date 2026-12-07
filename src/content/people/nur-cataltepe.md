@@ -1,5 +1,5 @@
 ---
-name: Ali Cataltepe
+name: Nur Cataltepe
 role: BS
 group: alumni
 level: bachelors
